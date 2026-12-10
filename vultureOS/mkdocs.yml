@@ -17,6 +17,9 @@ nav:
       - Quick start: overview/quickstart.md
     - Administration:
       - vlt-admin CLI: administration/vltadmin.md
+      - MongoDB Upgrade: administration/upgrade_mongodb.md
+      - Major Upgrade: administration/upgrade_major.md
+      - Wipe Node: administration/wipe_node.md
     - Global Config: 
       - Status Page: global_config/stats.md
       - Cluster settings: global_config/cluster.md
