@@ -2,16 +2,18 @@
 
 The `vlt-admin` cli tool is installed through the **vulture-utils** package and is available from any user.
 
-This tool allows to handle safe and efficient upgrades,as well as system snapshotting and rollbacking.
+This tool allows to handle safe and efficient upgrades, as well as system snapshotting and rollbacking.
 
-# sub-commands
+## sub-commands
 
 The `vlt-admin` CLI possess a list of available sub-commands, each with their own role:
 
 1. **upgrade-os**: this sub-command allows to handle OS upgrades, as well as jails' base
+1. **upgrade-major**: this sub-command allows to handle OS major migrations
 1. **upgrade-pkg**: this sub-command allows to handle upgrades of all or specific packages, as well as packages in specific jails
 1. **snapshot**: this sub-command allows to create snapshots of all or specific parts of the system
 1. **restore**: this sub-command allows to use created snapshots (through the **snapshot** sub-command) to rollback all or parts of the system
+1. **connect**: this sub-command allows to connect to databses engines running in jail mongodb and redis
 
 ## Upgrading the OS
 
@@ -36,6 +38,21 @@ Here are some examples of use-cases and their corresponding commands:
 | Install a specific host's kernel and base, in place | `vlt-admin upgrade-os -B -V <version>` |
 | Download the latest upgrade base + kernel, and keep it in the /var/tmp/upgrade directory | `vlt-admin upgrade-os -D -T -t /var/tmp/upgrade` |
 | Upgrade host and jail's base system and kernel, using previously downloaded archive in /var/tmp/upgrade | `vlt-admin upgrade-os -B -T -t /var/tmp/upgrade` |
+
+## Upgrading Major OS version
+
+The `upgrade-major` is the command that allows to upgrade to an upper major version.
+
+See recommended procedure in dedicated documentation: [Upgrade Major](./upgrade_major.md).
+
+Possible options:
+
+| option |  |
+| -------- | ------- |
+| -D | only download OS upgrades and packages in BE |
+| -r | auto reboot after upgrade has complete |
+| -V | select OS version between 14 and 15 (default: 15) |
+| -y | start the upgrade whitout asking for user confirmation (implicit consent) |
 
 ## Upgrading packages
 
@@ -131,7 +148,20 @@ The *VLT_SNAP_2024-07-10T16:19:14* snapshot on JAIL's dataset can be restored us
 
 > `vlt-admin restore -J -r VLT_SNAP_2024-07-10T16:19:14`
 
-**Warning**: Specifying snapshot names' that don't exist for some datasets will result in a failure!
+**Warning**: Specifying snapshot names that don't exist for some datasets will result in a failure!
+
+## Connect
+
+`connect` sub-command is a wrapper to connect to Vulture's databases.
+
+#### Exemples
+
+> `vlt-admin connect mongodb "db.version()"`
+
+> `vlt-admin connect redis "ping"`
+
+> `vlt-admin connect redis "monitor"`
+
 
 # Use cases
 
